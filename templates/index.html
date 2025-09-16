@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+     <title>Machine Health Dashboard</title>
+     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body style="font-family: Arial; margin:20px;">
+     <h1>📊 Machine Health Dashboard</h1>
+     <canvas id="chart" width="600" height="300"></canvas>
+
+     <h2>Latest Data</h2>
+     <table border="1" cellpadding="5">
+          <thead>
+               <tr>
+                    <th>ID</th>
+                    <th>Time</th>
+                    <th>Temp</th>
+                    <th>Vibration</th>
+                    <th>Pressure</th>
+                    <th>Prediction</th>
+               </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+     </table>
+
+     <script>
+          async function fetchData() {
+               const res = await fetch('/data');
+               const data = await res.json();
+
+               let tbody = document.getElementById("table-body");
+               tbody.innerHTML = "";
+               let labels = [], preds = [];
+
+               data.forEach(row => {
+                    let tr = `<tr>
+          <td>${row[0]}</td>
+          <td>${row[1]}</td>
+          <td>${row[2]}</td>
+          <td>${row[3]}</td>
+          <td>${row[4]}</td>
+          <td>${row[5] === 1 ? "⚠️ Failure" : "✅ Normal"}</td>
+        </tr>`;
+                    tbody.innerHTML += tr;
+
+                    labels.push(row[1]);
+                    preds.push(row[5]);
+               });
+
+               new Chart(document.getElementById("chart"), {
+                    type: 'line',
+                    data: {
+                         labels: labels.reverse(),
+                         datasets: [{
+                              label: "Failure Prediction",
+                              data: preds.reverse(),
+                              borderColor: "red",
+                              fill: false
+                         }]
+                    }
+               });
+          }
+
+          setInterval(fetchData, 2000);
+          fetchData();
+     </script>
+</body>
+
+</html>

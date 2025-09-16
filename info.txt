@@ -1,0 +1,27 @@
+PredictiveMaintenance/
+├── Arduino/
+│   ├── sensors_fake.ino     # Fake Arduino (for testing)
+│   └── sensors_real.ino     # Real Arduino (for when you buy sensors)
+│
+├── Python/
+│   ├── train_model.py       # Train ML model (3 features)
+│   ├── model_utils.py       # Load + predict
+│   ├── collector_fake.py    # Generate fake data (no Arduino needed)
+│   ├── app.py               # Flask dashboard (later we add alerts)
+│   ├── requirements.txt
+│   └── machine_data.db      # SQLite DB
+
+
+
+
+
+
+Yes ✅ you can run sensors_fake.ino in VS Code with Arduino extension (or Arduino IDE).
+It will simulate sensor values and send them via Serial (USB).
+
+But since you don’t have hardware yet, we’ll keep using collector_fake.py for fake data.
+Still, I’ll also give you:
+
+Arduino Serial Reader (Python) → works with real/fake Arduino.
+
+Dashboard (Flask + HTML) → to view live data + predictions.
